@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제미(Gemi) — Gemini Pro로 내 컴퓨터가 일하는 개인 AI 비서</title>
+  <meta name="description" content="한 줄만 보내면 내 PC에서 Gemini Pro가 워커 팀을 굴리고 카톡처럼 요약 보고하는 무료 로컬 AI 비서 제미(Gemi). Windows 다운로드 및 사용설명서.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#top">
+        <span class="logo-badge">G</span>
+        <span>제미 <b>Gemi</b></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">핵심 기능</a>
+        <a href="#security">보안 지킴이</a>
+        <a href="#guide">설치·사용설명서</a>
+        <a href="#prompts">활용 예시</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn primary sm" href="downloads/gemi-windows.zip" download>Windows 다운로드</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">GEMINI PRO · 100% LOCAL · FREE</div>
+          <h1>한 줄만 보내면<br><span class="grad">내 컴퓨터가 일하는</span><br>나만의 AI 비서, 제미</h1>
+          <p class="lead">
+            별도 월 이용료도, 외부 서버 감시도 없습니다.<br>
+            선생님의 <b>Gemini Pro (Antigravity CLI)</b> 계정만으로 PC와 휴대폰 어디서나
+            카톡처럼 일을 시키고, 요약 카드와 버튼 한 번으로 결재하세요.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary lg" href="downloads/gemi-windows.zip" download>
+              ⬇ Windows용 제미 다운로드 (v1.0.0)
+            </a>
+            <a class="btn ghost lg" href="#guide">3분 설치 가이드 보기</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ Windows 10/11 지원</span>
+            <span>✓ 동시 워커 무제한</span>
+            <span>✓ 텔레메트리 0%</span>
+            <span>✓ 모바일 원격 + PC 화면 보기</span>
+          </div>
+        </div>
+
+        <!-- Interactive Demo Card -->
+        <div class="demo-shell">
+          <div class="demo-bar">
+            <div class="demo-title"><span class="live-dot"></span> 제미 (Gemi) · Gemini 4 Neon</div>
+            <span class="demo-pill">Alt + Q</span>
+          </div>
+          <div class="demo-chat" id="demoChat">
+            <div class="d-msg me">오늘 수업 자료 폴더 정리하고, 핵심 요약 문서 하나 만들어줘</div>
+            <div class="d-sys">새 워커 세션 "수업 자료 정리 및 요약"에 일을 맡겼습니다.</div>
+            <div class="d-card" id="demoCard">
+              <div class="d-card-head">
+                <b>수업 자료 정리 및 요약</b>
+                <div><span class="d-badge sec">보안 확인</span> <span class="d-badge">검토</span></div>
+              </div>
+              <div class="d-say">선생님, 아까 부탁하신 수업 자료 정리 건이요. 날짜별 폴더 분류와 핵심 요약본(요약.md) 작성을 마쳤어요.</div>
+              <div class="d-say">중복된 임시 파일 3개를 삭제하기 직전에 권한 설정에 따라 멈췄어요. 지워도 될까요?</div>
+              <div class="d-actions" id="demoActions">
+                <button class="d-btn grant" data-reply="허락, 실행해">허락, 실행해</button>
+                <button class="d-btn" data-reply="요약 문서 먼저 볼게">요약 문서 먼저 볼게</button>
+                <button class="d-btn" data-reply="삭제는 하지 마">삭제는 하지 마</button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-foot">▲ 버튼을 눌러 제미의 결재 흐름을 직접 체험해 보세요</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">CORE FEATURES</span>
+          <h2>자비의 모든 핵심 기능을<br>제미나이(Gemini Pro) 하나로</h2>
+        </div>
+        <div class="grid-3">
+          <article class="f-card">
+            <div class="f-ico">💬</div>
+            <h3>카톡형 비서 & 추천 답장 카드</h3>
+            <p>긴 AI 답변을 다 읽지 않아도 됩니다. 제미가 2~3줄로 핵심만 요약하고 원클릭 추천 답장 버튼을 띄워 드립니다.</p>
+          </article>
+          <article class="f-card">
+            <div class="f-ico">⚡</div>
+            <h3>병렬 워커 & 다단계 프로젝트</h3>
+            <p>여러 일을 동시에 시켜도 백그라운드 워커 세션이 나눠서 처리합니다. 큰 목표는 단계를 쪼개 끝까지 자율 진행합니다.</p>
+          </article>
+          <article class="f-card">
+            <div class="f-ico">⏰</div>
+            <h3>고정 업무 자동화 스케줄러</h3>
+            <p>매일 아침 브리핑, 평일 정시 보고, N시간마다 반복 확인까지 정해 둔 시각에 제미가 알아서 워커를 실행합니다.</p>
+          </article>
+          <article class="f-card">
+            <div class="f-ico">📱</div>
+            <h3>휴대폰 원격 접속 & PC 화면 보기</h3>
+            <p>Tailscale(무료)만 연결하면 밖(LTE/5G)에서도 폰으로 지시하고, 상단 <b>🖥️ PC화면</b> 버튼으로 PC 화면을 실시간 확인합니다.</p>
+          </article>
+          <article class="f-card">
+            <div class="f-ico">🎤</div>
+            <h3>음성 입력 & Alt+Q 단축키</h3>
+            <p>어느 화면에서든 <b>Alt+Q</b>로 즉시 제미를 불러오고, <b>🎤 버튼</b>으로 윈도우 한국어 음성 입력을 바로 사용할 수 있습니다.</p>
+          </article>
+          <article class="f-card">
+            <div class="f-ico">🛡️</div>
+            <h3>100% 로컬 · 추가 과금 0원</h3>
+            <p>외부 서버 로그인이나 월 9,900원 구독료, 텔레메트리 수집이 전혀 없습니다. 선생님의 기존 Gemini Pro 구독만 사용합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security" class="section alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">SECURITY GUARD</span>
+          <h2>내 허락 없이는 절대 움직이지 않습니다</h2>
+          <p class="sec-desc">Antigravity CLI의 <code>PreToolUse</code> 훅으로 모든 도구 실행 직전에 명령어를 검사합니다.</p>
+        </div>
+        <div class="grid-3">
+          <div class="sec-card green">
+            <span class="sec-pill">알아서 처리</span>
+            <h3>조사·검색 / 정리·보고서</h3>
+            <p>웹 자료 검색, 문서 읽기, 보고서 초안 작성처럼 안전하고 되돌릴 수 있는 작업은 묻지 않고 빠르게 끝냅니다.</p>
+          </div>
+          <div class="sec-card yellow">
+            <span class="sec-pill">내 확인 뒤 실행</span>
+            <h3>발송·결제·발행·삭제·권한</h3>
+            <p>메일/문자 발송, 파일 삭제, 배포, 설정 변경 직전에 즉시 멈추고 <b>「허락, 실행해」</b> 승인 카드를 띄웁니다.</p>
+          </div>
+          <div class="sec-card red">
+            <span class="sec-pill">아예 금지</span>
+            <h3>내가 막아 둔 작업</h3>
+            <p>금지로 지정한 카테고리는 AI가 우회 시도조차 못 하도록 차단하며, 권한 설정 파일 자체도 보호됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">INSTALL & USER GUIDE</span>
+          <h2>누구나 3분 만에 따라 하는 설치·사용설명서</h2>
+          <p class="sec-desc">코딩을 몰라도 아래 4단계만 순서대로 따라 하시면 바로 사용할 수 있습니다.</p>
+        </div>
+
+        <div class="steps-tabs" role="tablist">
+          <button class="s-tab active" data-step="1">1. 다운로드 & 자동 설치</button>
+          <button class="s-tab" data-step="2">2. 구글(Gemini) 로그인</button>
+          <button class="s-tab" data-step="3">3. 기본 사용법</button>
+          <button class="s-tab" data-step="4">4. 휴대폰 연결 (선택)</button>
+        </div>
+
+        <div class="step-panels">
+          <div class="step-panel active" id="step-1">
+            <h3>1단계: 제미(Gemi) 다운로드 및 원클릭 설치</h3>
+            <ol class="guide-list">
+              <li>먼저 PC에 <b>Node.js (LTS)</b>가 설치되어 있어야 합니다. (<a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org 공식 다운로드</a>)</li>
+              <li>아래 버튼을 눌러 <b><code>gemi-windows.zip</code></b>을 다운로드하고 원하는 폴더에 압축을 풉니다.</li>
+              <li>폴더 안의 <b><code>1_제미_자동설치_및_실행.bat</code></b> 파일을 더블클릭합니다.</li>
+              <li>자동으로 Antigravity CLI(<code>agy</code>)와 실행 패키지가 설치되고, <b>바탕화면 바로가기(제미)</b>와 <b>윈도우 시작 시 자동 실행</b>이 등록됩니다.</li>
+            </ol>
+            <div class="row-actions">
+              <a class="btn primary" href="downloads/gemi-windows.zip" download>⬇ gemi-windows.zip 다운로드</a>
+            </div>
+            <div class="code-box">
+              <span>수동으로 Antigravity CLI만 먼저 설치하려면 (PowerShell):</span>
+              <div class="code-row">
+                <code id="cmdAgy">irm https://antigravity.google/cli/install.ps1 | iex</code>
+                <button class="copy-btn" data-copy="cmdAgy">복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-panel" id="step-2">
+            <h3>2단계: 본인 구글 계정(Gemini Pro) 연결</h3>
+            <ol class="guide-list">
+              <li>PowerShell 또는 명령 프롬프트를 열고 <code>agy</code>를 입력합니다.</li>
+              <li>화면에 나오는 안내에 따라 <b>Gemini Pro를 구독 중인 본인 구글 계정</b>으로 브라우저 로그인을 완료합니다.</li>
+              <li>로그인이 끝나면 <code>/exit</code>로 터미널을 닫고, 바탕화면의 <b>제미</b> 아이콘을 실행합니다.</li>
+              <li>제미 상단 바에 <b><code>5h XX% · 주간 XX%</code></b> 잔여 사용량이 표시되면 연결 완료입니다!</li>
+            </ol>
+            <p class="tip">💡 <b>설정 탭 → Gemini 모델</b>에서 <code>Gemini 4 Neon / Carbon / Hydrogen</code> 등 원하는 모델을 언제든 바꿀 수 있습니다.</p>
+          </div>
+
+          <div class="step-panel" id="step-3">
+            <h3>3단계: 매일 편하게 쓰는 핵심 기능</h3>
+            <ul class="guide-list">
+              <li><b>창 열기 / 숨기기</b>: 어느 작업 화면에서든 <b><code>Alt + Q</code></b>를 누르면 제미가 바로 나타나고, 다시 누르면 숨겨집니다.</li>
+              <li><b>음성으로 지시하기</b>: 입력창 왼쪽 <b>🎤 버튼</b>을 누르면 윈도우 한국어 음성 입력(<code>Win + H</code>)이 켜집니다.</li>
+              <li><b>파일 첨부 & 결과 바로 보기</b>: <b>📎 버튼</b>이나 <code>Ctrl+V</code> 이미지 붙여넣기로 파일을 맡기고, 완료 카드의 파일 버튼을 눌러 앱 안에서 바로 확인·수정할 수 있습니다.</li>
+              <li><b>권한 지킴이 조정</b>: 상단 <b>권한</b> 탭에서 7개 작업 유형별로 <i>알아서 처리 / 내 확인 뒤 실행 / 아예 금지</i>를 클릭 한 번으로 설정합니다.</li>
+              <li><b>고정 업무 & 프로젝트</b>: <i>"매일 아침 9시에 ~ 정리해줘"</i>라고 말하면 확인 카드가 뜨고, <b>이대로 등록</b>을 누르면 매일 자동 실행됩니다.</li>
+            </ul>
+          </div>
+
+          <div class="step-panel" id="step-4">
+            <h3>4단계: 휴대폰에서 원격으로 제미 쓰기 (2분 세팅)</h3>
+            <ol class="guide-list">
+              <li>PC와 휴대폰에 무료 VPN 앱 <b>Tailscale</b>을 설치하고 <b>같은 구글 계정</b>으로 로그인합니다. (<a href="https://tailscale.com/download" target="_blank" rel="noopener">tailscale.com/download</a>)</li>
+              <li>PC 제미 앱 <b>설정 탭 → <code>휴대폰 접속 QR 보기</code></b> 버튼을 누릅니다.</li>
+              <li>폰 카메라로 QR 코드를 찍으면 카톡과 똑같은 제미 화면이 열립니다. 브라우저 메뉴에서 <b>「홈 화면에 추가」</b>를 누르면 앱처럼 쓸 수 있습니다.</li>
+              <li>폰 상단의 <b>🖥️ PC화면</b> 버튼을 누르면 내 컴퓨터 모니터가 실시간으로 보이며, 창을 닫으면 캡처가 즉시 중지됩니다.</li>
+              <li>알림을 받고 싶다면 설정 탭에서 <b>휴대폰 푸시 알림 켜기</b>를 체크하고 <code>ntfy</code> 앱에 표시된 주제를 구독하거나 디스코드 웹훅을 입력하세요.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompts -->
+    <section id="prompts" class="section alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">PROMPT EXAMPLES</span>
+          <h2>이렇게 한 줄만 보내 보세요</h2>
+          <p class="sec-desc">카드를 클릭하면 문구가 복사됩니다.</p>
+        </div>
+        <div class="grid-2">
+          <button class="prompt-card" data-prompt="바탕화면 폴더에 흩어진 문서와 이미지 파일을 확장자별로 깔끔하게 정리해줘. 삭제는 하지 말고 이동만 해줘.">
+            <b>📂 폴더 자동 정리</b>
+            <span>"바탕화면 폴더에 흩어진 문서와 이미지 파일을 확장자별로 깔끔하게 정리해줘. 삭제는 하지 말고 이동만 해줘."</span>
+          </button>
+          <button class="prompt-card" data-prompt="매일 평일 아침 8시 30분에 오늘 주요 IT·AI 뉴스 5가지를 한 줄 요약해서 보고하는 고정 업무를 만들어줘.">
+            <b>⏰ 매일 아침 자동 브리핑</b>
+            <span>"매일 평일 아침 8시 30분에 오늘 주요 IT·AI 뉴스 5가지를 한 줄 요약해서 보고하는 고정 업무를 만들어줘."</span>
+          </button>
+          <button class="prompt-card" data-prompt="우리 동아리 홍보용 소개 웹페이지 초안을 프로젝트로 잡고 단계별로 만들어줘. 디자인 시안부터 보여줘.">
+            <b>🚀 다단계 프로젝트 맡기기</b>
+            <span>"우리 동아리 홍보용 소개 웹페이지 초안을 프로젝트로 잡고 단계별로 만들어줘. 디자인 시안부터 보여줘."</span>
+          </button>
+          <button class="prompt-card" data-prompt="첨부한 문서의 핵심 내용을 5줄로 요약하고, 회의에서 결정해야 할 사항 3가지를 정리해줘.">
+            <b>📄 첨부 문서 요약 & 결재 포인트</b>
+            <span>"첨부한 문서의 핵심 내용을 5줄로 요약하고, 회의에서 결정해야 할 사항 3가지를 정리해줘."</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container narrow">
+        <div class="sec-head">
+          <span class="tag">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <details class="faq-item" open>
+          <summary>진짜로 추가 비용 없이 무료로 쓸 수 있나요?</summary>
+          <p>네! 제미 앱 자체는 100% 무료이며 별도 월 구독료나 동시 세션 제한이 없습니다. 이미 구독 중이신 구글 Gemini Pro(Antigravity CLI) 계정만 연결하시면 됩니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>내 파일이나 대화 내용이 외부 서버로 유출되지 않나요?</summary>
+          <p>제미는 개발자 중계 서버나 텔레메트리(사용 기록 전송)가 아예 없습니다. 모든 대화·프로젝트·설정 파일은 사용자 PC의 <code>내 문서\제미</code> 및 <code>%APPDATA%\gemi-assistant</code> 폴더에만 저장됩니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>휴대폰에서 쓰려면 PC가 켜져 있어야 하나요?</summary>
+          <p>네. 제미는 내 PC의 파일과 프로그램을 직접 다루는 로컬 비서이므로, 휴대폰으로 원격 지시를 보낼 때 PC 전원이 켜져 있어야 합니다. 창은 <code>Alt+Q</code>로 숨겨 두시면 됩니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>문의나 개선 의견은 어디로 보내면 되나요?</summary>
+          <p>제작자 이메일 <a href="mailto:sangmin640464@gmail.com">sangmin640464@gmail.com</a>으로 언제든 편하게 연락해 주세요.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo" style="margin-bottom:6px">
+          <span class="logo-badge">G</span>
+          <span>제미 <b>Gemi</b></span>
+        </div>
+        <p class="f-sub">Gemini Pro(Antigravity CLI) 기반 100% 로컬 개인 AI 비서</p>
+      </div>
+      <div class="owner-box">
+        <div><b>Owner & Creator</b></div>
+        <div class="owner-mail">
+          <a href="mailto:sangmin640464@gmail.com">sangmin640464@gmail.com</a>
+          <button class="copy-btn sm" data-copy-text="sangmin640464@gmail.com">이메일 복사</button>
+        </div>
+        <div class="copyright">© 2026 Gemi (sangmin640464@gmail.com). All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden">복사되었습니다!</div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>제미</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="kakao">
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="avatar">G</div>
+        <div>
+          <div class="brand-row">
+            <span id="botName" class="bot-name">제미</span>
+            <span id="presenceDot" class="dot on" title="연결됨"></span>
+          </div>
+          <div id="statusText" class="sub-status">Gemini Pro 비서 대기 중</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button id="screenBtn" class="pill hidden" title="PC 화면 실시간 보기">🖥️ PC화면</button>
+        <button id="usagePill" class="pill" title="클릭해서 잔여 사용량 새로고침">사용량 …</button>
+        <button id="pendingPill" class="pill warn hidden" title="대기 중인 보고 카드">대기 0</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="chat">채팅</button>
+      <button class="tab" data-tab="sessions">세션</button>
+      <button class="tab" data-tab="projects">프로젝트</button>
+      <button class="tab" data-tab="autos">고정업무</button>
+      <button class="tab" data-tab="perms">권한</button>
+      <button class="tab" data-tab="settings">설정</button>
+    </nav>
+
+    <div id="batchBar" class="batch-bar hidden"></div>
+
+    <!-- 채팅 탭 -->
+    <section id="tab-chat" class="panel active">
+      <div id="messages" class="messages"></div>
+      <div id="streamingBox" class="streaming hidden">
+        <div class="bubble gemi">
+          <div id="streamText"></div>
+          <div id="streamTyping" class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div id="quoteBar" class="quote-bar hidden">
+        <span id="quoteLabel"></span>
+        <button id="quoteClose" class="icon-btn">✕</button>
+      </div>
+      <div id="attachBar" class="attach-bar hidden"></div>
+      <div class="composer">
+        <input id="webFileInput" type="file" multiple class="hidden">
+        <button id="attachBtn" class="icon-btn" title="파일 첨부">📎</button>
+        <button id="voiceBtn" class="icon-btn" title="음성 입력 (Win+H)">🎤</button>
+        <textarea id="inputBox" rows="1" placeholder="제미에게 편하게 시켜보세요 (Enter 전송, Shift+Enter 줄바꿈)"></textarea>
+        <button id="sendBtn" class="send-btn">전송</button>
+      </div>
+    </section>
+
+    <!-- 워커 세션 탭 -->
+    <section id="tab-sessions" class="panel scroll-panel">
+      <div class="section-head">
+        <h3>워커 세션</h3>
+        <span class="hint">제미가 백그라운드에서 돌리는 작업들</span>
+      </div>
+      <div id="sessionsList" class="card-list"></div>
+    </section>
+
+    <!-- 프로젝트 & 나중에 할 일 탭 -->
+    <section id="tab-projects" class="panel scroll-panel">
+      <div class="section-head">
+        <h3>진행 중인 프로젝트</h3>
+      </div>
+      <div id="projectsList" class="card-list"></div>
+      <div class="section-head" style="margin-top:18px">
+        <h3>나중에 할 일</h3>
+      </div>
+      <div class="inline-form">
+        <input id="laterInput" type="text" placeholder="할 일 메모 추가…">
+        <button id="laterAddBtn" class="btn primary">추가</button>
+      </div>
+      <div id="laterList" class="card-list"></div>
+    </section>
+
+    <!-- 고정 업무 탭 -->
+    <section id="tab-autos" class="panel scroll-panel">
+      <div class="section-head">
+        <h3>고정 업무 (자동화)</h3>
+      </div>
+      <div class="form-card">
+        <input id="autoTitle" type="text" placeholder="업무 제목 (예: 아침 뉴스 브리핑)">
+        <textarea id="autoPrompt" rows="2" placeholder="실행할 지시 내용"></textarea>
+        <div class="row">
+          <select id="autoType">
+            <option value="daily">매일 지정 시각</option>
+            <option value="weekday">평일(월~금)</option>
+            <option value="interval">주기 반복(분)</option>
+          </select>
+          <input id="autoTime" type="time" value="09:00">
+          <input id="autoMins" type="number" min="5" value="120" class="hidden" placeholder="분">
+          <button id="autoAddBtn" class="btn primary">등록</button>
+        </div>
+      </div>
+      <div id="autosList" class="card-list"></div>
+    </section>
+
+    <!-- 권한 지킴이 탭 -->
+    <section id="tab-perms" class="panel scroll-panel">
+      <div class="section-head">
+        <h3>권한 지킴이 (PreToolUse 훅)</h3>
+        <button id="permResetBtn" class="btn sm">기본값 복원</button>
+      </div>
+      <p class="desc">위험한 작업은 실행 직전에 제미가 멈추고 선생님께 허락을 구합니다.</p>
+      <div id="permsList" class="card-list"></div>
+      <div class="section-head" style="margin-top:16px">
+        <h3>최근 차단·확인 기록</h3>
+      </div>
+      <div id="permsRecent" class="card-list"></div>
+    </section>
+
+    <!-- 설정 탭 -->
+    <section id="tab-settings" class="panel scroll-panel">
+      <div class="form-card">
+        <h3>비서 설정</h3>
+        <label>비서 이름 <input id="setName" type="text" maxlength="10"></label>
+        <label>호칭 <input id="setHonor" type="text" maxlength="12"></label>
+        <label>Gemini 모델
+          <select id="setModel"></select>
+        </label>
+        <label>화면 테마
+          <select id="setTheme">
+            <option value="kakao">카카오 블루</option>
+            <option value="light">클린 라이트</option>
+            <option value="dark">다크 모드</option>
+          </select>
+        </label>
+        <label>창 열기·숨기기 단축키
+          <select id="setHotkey">
+            <option value="Alt+Q">Alt + Q</option>
+            <option value="Alt+Shift+Q">Alt + Shift + Q</option>
+            <option value="Control+Alt+Q">Ctrl + Alt + Q</option>
+            <option value="Alt+Space">Alt + Space</option>
+          </select>
+        </label>
+        <label class="check-row"><input id="setTop" type="checkbox"> 창을 항상 위에 두기</label>
+        <label class="check-row"><input id="setAutoStart" type="checkbox"> 윈도우 시작 시 자동 실행</label>
+        <div class="row" style="margin-top:8px">
+          <button id="setSaveBtn" class="btn primary">저장 및 적용</button>
+          <button id="restartBtn" class="btn">비서 재시작</button>
+          <button id="clearChatBtn" class="btn danger">대화 초기화</button>
+        </div>
+      </div>
+
+      <div class="form-card" style="margin-top:12px">
+        <h3>폴더 & 바로가기</h3>
+        <p id="hotkeyInfo" class="desc">현재 단축키: <b>Alt + Q</b></p>
+        <div class="row">
+          <button id="makeShortcutBtn" class="btn primary">바탕화면 바로가기 만들기</button>
+          <button id="openWorkBtn" class="btn">작업실 폴더 열기</button>
+          <button id="openDataBtn" class="btn">대화 저장 폴더 열기</button>
+        </div>
+      </div>
+
+      <div class="form-card" style="margin-top:12px">
+        <h3>휴대폰 원격 접속 (Tailscale) & 푸시 알림</h3>
+        <p class="desc">PC와 휴대폰에 무료 <b>Tailscale</b>을 설치해 같은 계정으로 로그인하면, 밖에서도 폰으로 제미에게 지시하고 PC 화면을 실시간으로 볼 수 있습니다.</p>
+        <div class="row">
+          <button id="phoneBtn" class="btn primary">휴대폰 접속 QR 보기</button>
+          <button id="tsDownloadBtn" class="btn">Tailscale 다운로드</button>
+        </div>
+        <div id="phoneBox" class="phone-box hidden"></div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
+          <label class="check-row"><input id="setPhoneAlerts" type="checkbox"> 휴대폰 푸시 알림 켜기 (ntfy / 디스코드)</label>
+          <p id="ntfyTopicInfo" class="desc" style="margin:4px 0"></p>
+          <label>디스코드 웹훅 URL (선택, 비우면 ntfy 사용)
+            <input id="setDiscordWebhook" type="text" placeholder="https://discord.com/api/webhooks/...">
+          </label>
+          <div class="row">
+            <button id="alertSaveBtn" class="btn sm primary">알림 설정 저장</button>
+            <button id="alertTestBtn" class="btn sm">알림 테스트 보내기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 파일 미리보기/편집 모달 -->
+  <div id="fileModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="fileModalTitle"></span>
+        <div class="row">
+          <button id="fileSaveBtn" class="btn sm primary hidden">저장</button>
+          <button id="fileOpenExtBtn" class="btn sm">외부 앱으로 열기</button>
+          <button id="fileCloseBtn" class="icon-btn">✕</button>
+        </div>
+      </div>
+      <div id="fileModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
